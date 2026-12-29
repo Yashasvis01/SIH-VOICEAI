@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #05080F;
+  --color-navy: #070C17;
+  --color-surface: #0B1221;
+  --color-surface-elevated: #10192D;
+  --color-border-subtle: rgba(148, 163, 184, 0.14);
+  --color-border-bright: rgba(34, 211, 238, 0.35);
+
+  --color-electric: #3B82F6;
+  --color-cyan-accent: #22D3EE;
+  --color-violet-accent: #8B5CF6;
+
+  --color-decision-allow: #10B981;
+  --color-decision-verify: #38BDF8;
+  --color-decision-warn: #F59E0B;
+  --color-decision-hold: #F43F5E;
+}
+
+@layer base {
+  html {
+    background-color: #05080F;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #05080F;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Subtle horizontal brushed-metal / scanline surface texture inspired by precision hardware UI */
+.surface-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.014) 0px,
+    rgba(255, 255, 255, 0.014) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+}
+
+/* Subtle architectural grid overlay */
+.surface-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Glass panel with refined border */
+.glass-panel {
+  background: linear-gradient(180deg, rgba(13, 21, 38, 0.78) 0%, rgba(7, 12, 23, 0.84) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(34, 211, 238, 0.32);
+  box-shadow: 0 18px 48px -20px rgba(34, 211, 238, 0.18), 0 0 0 1px rgba(34, 211, 238, 0.08);
+}
+
+/* Signature chamfered cut-corner primary CTA inspired by tactical hardware interfaces */
+.btn-chamfer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  clip-path: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
+  background: linear-gradient(135deg, #22D3EE 0%, #3B82F6 100%);
+  color: #030712;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-chamfer:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -8px rgba(34, 211, 238, 0.45);
+}
+
+.btn-chamfer:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 3px;
+}
+
+/* Signature corner-bracketed secondary button */
+.btn-bracket {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(11, 18, 33, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  color: #E2E8F0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-bracket::before,
+.btn-bracket::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-color: rgba(34, 211, 238, 0.65);
+  transition: border-color 0.2s ease, width 0.2s ease, height 0.2s ease;
+  pointer-events: none;
+}
+
+.btn-bracket::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid rgba(34, 211, 238, 0.65);
+  border-left: 1.5px solid rgba(34, 211, 238, 0.65);
+}
+
+.btn-bracket::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid rgba(34, 211, 238, 0.65);
+  border-right: 1.5px solid rgba(34, 211, 238, 0.65);
+}
+
+.btn-bracket:hover {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(16, 25, 45, 0.9);
+  color: #FFFFFF;
+}
+
+.btn-bracket:hover::before,
+.btn-bracket:hover::after {
+  width: 14px;
+  height: 14px;
+  border-color: #22D3EE;
+}
+
+/* Precision hairline corner markers for technical cards */
+.frame-corners {
+  position: relative;
+}
+
+.frame-corners::before,
+.frame-corners::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.frame-corners::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid rgba(34, 211, 238, 0.45);
+  border-left: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+.frame-corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.45);
+  border-right: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #05080F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}
+
+/* Smooth glowing text accent */
+.text-gradient-brand {
+  background: linear-gradient(120deg, #22D3EE 0%, #60A5FA 48%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Focus outline accessibility */
+*:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.75);
+  outline-offset: 2px;
+}
