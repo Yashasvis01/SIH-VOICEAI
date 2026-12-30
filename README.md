@@ -3,7 +3,6 @@
 **Detect. Verify. Prevent.**  
 *AI-Powered Real-Time Detection and Prevention of Voice Cloning Impersonation Attacks.*
 
-- **Team:** Alphax
 - **Contact:** Yashasvi Singh (`yashasvis274@gmail.com`)
 - **Category / Theme:** Software · AI Cybersecurity
 
@@ -82,10 +81,8 @@ To point the frontend at a different backend URL, copy `frontend/.env.example` t
 
 No fake names, testimonials, metrics, or repository URLs were invented. Update the following files with verified details once ready:
 
-1. **Team Member Names & Links:** `frontend/src/data/siteContent.ts` (`TEAM_MEMBERS`)
-2. **Contact Email / LinkedIn / GitHub:** `frontend/src/pages/ContactPage.tsx` and `frontend/src/pages/EngineeringPage.tsx`
-3. **Experimental Metrics (after real training/evaluation):** `frontend/src/data/siteContent.ts` (`EVALUATION_METRICS`)
-4. **Live Model Integration:** Implement `VoiceSecurityPipeline` in `backend/app/services/inference_pipeline.py` and flip `model_loaded` in `backend/app/config.py` only when real validated weights are loaded.
+1. **Experimental Metrics (after real training/evaluation):** `frontend/src/data/siteContent.ts` (`EVALUATION_METRICS`)
+2. **Live Model Integration:** Implement `VoiceSecurityPipeline` in `backend/app/services/inference_pipeline.py` and flip `model_loaded` in `backend/app/config.py` only when real validated weights are loaded.
 
 ---
 
